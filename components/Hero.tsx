@@ -1,0 +1,426 @@
+
+"use client";
+
+import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
+import FallingPetals from "@/components/FallingPetals";
+import GoldSparkles from "./GoldSparkles";
+
+/* =========================================
+   COUNTDOWN
+========================================= */
+
+function WeddingCountdown() {
+  const weddingDate = new Date("2027-01-02T19:04:00+05:30").getTime();
+
+  const [timeLeft, setTimeLeft] = useState({
+    days: 0,
+    hours: 0,
+    minutes: 0,
+    seconds: 0,
+  });
+
+  useEffect(() => {
+    const updateCountdown = () => {
+      const difference = weddingDate - Date.now();
+
+      if (difference <= 0) {
+        setTimeLeft({
+          days: 0,
+          hours: 0,
+          minutes: 0,
+          seconds: 0,
+        });
+        return;
+      }
+
+      setTimeLeft({
+        days: Math.floor(difference / (1000 * 60 * 60 * 24)),
+        hours: Math.floor(
+          (difference / (1000 * 60 * 60)) % 24
+        ),
+        minutes: Math.floor(
+          (difference / (1000 * 60)) % 60
+        ),
+        seconds: Math.floor(
+          (difference / 1000) % 60
+        ),
+      });
+    };
+
+    updateCountdown();
+
+    const interval = setInterval(updateCountdown, 1000);
+
+    return () => clearInterval(interval);
+  }, [weddingDate]);
+
+  const items = [
+    { label: "Days", value: timeLeft.days },
+    { label: "Hours", value: timeLeft.hours },
+    { label: "Minutes", value: timeLeft.minutes },
+    { label: "Seconds", value: timeLeft.seconds },
+  ];
+
+  return (
+    <div className="grid grid-cols-4 gap-2 md:gap-5">
+      {items.map((item) => (
+        <div
+          key={item.label}
+          className="
+            rounded-xl
+            border border-[#C69A4E]/30
+            bg-[#F9F0E3]/80
+            py-4 px-1
+          "
+        >
+          <p className="
+            font-cormorant
+            text-2xl md:text-4xl
+            font-semibold
+            text-[#762D40]
+            tabular-nums
+          ">
+            {String(item.value).padStart(2, "0")}
+          </p>
+
+          <p className="
+            mt-1
+            text-[9px] md:text-xs
+            tracking-widest
+            uppercase
+            text-[#A7834C]
+          ">
+            {item.label}
+          </p>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/* =========================================
+   MAIN HERO
+========================================= */
+
+export default function Hero() {
+  return (
+    <section
+      id="home"
+      className="
+        relative
+        min-h-screen
+        overflow-hidden
+        bg-[#F9F0E3]
+        text-[#762D40]
+      "
+    >
+<FallingPetals />
+<GoldSparkles/>
+      {/* =================================
+          FADED PALACE BACKGROUND
+      ================================= */}
+
+     {/* Full-screen wedding background */}
+<div className="absolute inset-0 z-0 overflow-hidden pointer-events-none bg-[#FFF9EF]">
+
+  <img
+    src="/wedding-background.jpg"
+    alt=""
+    className="
+      absolute inset-0
+      w-full h-full
+      object-cover
+      object-[center_65%]
+      opacity-[0.28]
+    "
+  />
+
+  {/* Soft ivory overlay */}
+  <div className="absolute inset-0 bg-[#FFF9EF]/45" />
+
+  {/* Gentle fade for text readability */}
+  <div className="absolute inset-0 bg-gradient-to-b from-[#FFF9EF]/20 via-transparent to-[#F9F0E3]/40" />
+
+</div>
+
+      {/* =================================
+          MAIN CONTENT
+      ================================= */}
+
+      <div className="
+        relative z-10
+        max-w-6xl
+        mx-auto
+        px-5
+        pt-24 pb-16
+        md:pt-32 md:pb-24
+      ">
+
+        {/* COUPLE NAMES */}
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1 }}
+          className="text-center"
+        >
+
+
+          <h1 className="
+            font-greatVibes
+            text-[#762D40]
+            text-7xl sm:text-8xl md:text-9xl
+            mt-5
+          ">
+            Sai Srikanth
+          </h1>
+
+          <div className="
+            flex items-center
+            justify-center
+            gap-5 my-1
+          ">
+            <span className="w-12 md:w-20 h-px bg-[#B68B3D]" />
+
+            <span className="
+              font-serif italic
+              text-[#B68B3D]
+              text-2xl md:text-3xl
+            ">
+              Weds
+            </span>
+
+            <span className="w-12 md:w-20 h-px bg-[#B68B3D]" />
+          </div>
+
+          <h1 className="
+            font-greatVibes
+            text-[#762D40]
+            text-7xl sm:text-8xl md:text-9xl
+          ">
+            Sunayana
+          </h1>
+
+          <p className="
+            mt-4
+            uppercase
+            tracking-[0.35em]
+            text-[#986F3B]
+            text-[10px] md:text-sm
+          ">
+            Wedding Invitation
+          </p>
+
+        </motion.div>
+
+        {/* =================================
+            INVITATION MESSAGE
+        ================================= */}
+
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.4, duration: 1 }}
+          className="
+            max-w-2xl
+            mx-auto
+            mt-8
+            text-center
+          "
+        >
+
+          <p className="
+            font-serif italic
+            text-[#704C42]
+            text-lg md:text-2xl
+            leading-relaxed
+          ">
+            Together with our families,
+            we invite you to celebrate our special day.
+          </p>
+
+        </motion.div>
+
+        {/* =================================
+            COUPLE IMAGE
+        ================================= */}
+
+        <motion.div
+          initial={{ opacity: 0, y: 35 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{
+            delay: 0.6,
+            duration: 1.2,
+            ease: "easeOut",
+          }}
+          className="
+            relative
+            flex justify-center items-end
+            mt-5 mb-7
+          "
+        >
+
+
+        </motion.div>
+
+        {/* =================================
+            WEDDING DETAILS
+        ================================= */}
+
+        <motion.div
+          initial={{ opacity: 0, y: 25 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.8, duration: 1 }}
+          className="
+            max-w-2xl
+            mx-auto
+            rounded-[28px]
+            border border-[#C69A4E]/40
+            bg-[#FFF9F0]/85
+            backdrop-blur-sm
+            shadow-[0_15px_50px_rgba(118,45,64,0.08)]
+            p-4 md:p-6
+            text-center
+          "
+        >
+
+          <p className="
+            uppercase
+            tracking-[0.35em]
+            text-[#A7834C]
+            text-xs md:text-sm
+            mb-7
+          ">
+            Wedding Ceremony
+          </p>
+
+          {/* DATE */}
+
+          <div className="
+            text-[#B68B3D]
+            text-2xl mb-3
+          ">
+            ♡
+          </div>
+
+          <h2 className="
+            font-cormorant
+            font-semibold
+            text-[#762D40]
+            text-3xl md:text-5xl
+          ">
+            Saturday
+          </h2>
+
+          <p className="
+            mt-2
+            tracking-[0.25em]
+            text-[#986F3B]
+            text-sm md:text-lg
+          ">
+            02 January 2027
+          </p>
+
+          {/* TIME */}
+
+          <div className="
+            mt-5
+            font-serif italic
+            text-[#765D4A]
+            text-lg md:text-xl
+          ">
+            Sumuhurtham at 07:04 PM
+          </div>
+
+          {/* DIVIDER */}
+
+          <div className="
+            flex justify-center
+            
+          ">
+            <img
+              src="/gold-divider.png"
+              alt=""
+              className="
+                w-48 md:w-60
+                opacity-80
+              "
+            />
+          </div>
+
+        </motion.div>
+
+        {/* =================================
+            COUNTDOWN
+        ================================= */}
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 1, duration: 1 }}
+          className="
+            max-w-3xl
+            mx-auto
+            mt-12
+            text-center
+          "
+        >
+
+          <h2 className="
+            font-greatVibes
+            text-[#762D40]
+            text-4xl md:text-5xl
+            mb-6
+          ">
+            Counting down to forever
+          </h2>
+
+          <div className="
+            rounded-[28px]
+            border border-[#C69A4E]/40
+            bg-[#FFF9F0]/85
+            backdrop-blur-sm
+            shadow-[0_15px_50px_rgba(118,45,64,0.08)]
+            p-5 md:p-8
+          ">
+            <WeddingCountdown />
+          </div>
+
+        </motion.div>
+
+        {/* =================================
+            CLOSING MESSAGE
+        ================================= */}
+
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1.3 }}
+          className="text-center mt-12"
+        >
+
+          <p className="
+            font-serif italic
+            text-[#765D4A]
+            text-base md:text-lg
+          ">
+            Your presence and blessings will make our special day even more beautiful.
+          </p>
+
+          <p className="
+            font-greatVibes
+            text-[#A7834C]
+            text-4xl md:text-5xl
+            mt-4
+          ">
+            With love, Sai Srikanth & Sunayana
+          </p>
+
+        </motion.div>
+
+      </div>
+
+    </section>
+  );
+}
